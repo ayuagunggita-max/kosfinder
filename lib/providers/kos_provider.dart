@@ -1,0 +1,56 @@
+import 'package:flutter/foundation.dart';
+import '../models/kos_model.dart';
+import '../repositories/kos_repository.dart';
+
+/// Provider untuk mengelola state katalog kos publik.
+///
+/// Mengelola status pemuatan (loading), data kos, dan penanganan kesalahan
+/// jaringan sesuai kriteria US01-AC1, US01-AC2, dan US01-AC3.
+class KosProvider extends ChangeNotifier {
+  final KosRepository _repository;
+
+  List<Kos> _kosList = [];
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  KosProvider({KosRepository? repository})
+      : _repository = repository ?? KosRepository();
+
+  /// Daftar kos yang berhasil diambil.
+  List<Kos> get kosList => _kosList;
+
+  /// Status apakah data sedang dimuat dari server.
+  bool get isLoading => _isLoading;
+
+  /// Pesan kesalahan jika terjadi kegagalan jaringan atau server.
+  String? get errorMessage => _errorMessage;
+
+  /// Memeriksa apakah terjadi kesalahan saat memuat data.
+  bool get hasError => _errorMessage != null;
+
+  /// Memeriksa apakah katalog kos kosong (US01-AC2).
+  bool get isEmpty => !_isLoading && !hasError && _kosList.isEmpty;
+
+  /// Mengambil daftar kos dari repository.
+  ///
+  /// Mengatur state [isLoading], [kosList], dan [errorMessage]
+  /// serta memberitahu pendengar (listeners) untuk pembaruan UI.
+  Future<void> fetchKosList() async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _kosList = await _repository.getKosList();
+      _errorMessage = null;
+    } catch (e) {
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  /// Tombol coba lagi (*retry*) saat terjadi kegagalan jaringan (US01-AC3).
+  Future<void> retry() => fetchKosList();
+}
