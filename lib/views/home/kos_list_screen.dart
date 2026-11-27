@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/kos_provider.dart';
 import '../about/about_screen.dart';
+import '../auth/owner_auth_screen.dart';
 import '../detail/kos_detail_screen.dart';
+import '../owner/owner_dashboard_screen.dart';
 import '../widgets/filter_bottom_sheet.dart';
 import '../widgets/kos_card.dart';
 import '../widgets/search_bar_widget.dart';
@@ -12,10 +15,12 @@ import '../widgets/search_bar_widget.dart';
 /// US03-AC1, dan US03-AC2.
 class KosListScreen extends StatefulWidget {
   final KosProvider? provider;
+  final AuthProvider? authProvider;
 
   const KosListScreen({
     super.key,
     this.provider,
+    this.authProvider,
   });
 
   @override
@@ -24,11 +29,13 @@ class KosListScreen extends StatefulWidget {
 
 class _KosListScreenState extends State<KosListScreen> {
   late final KosProvider _provider;
+  late final AuthProvider _authProvider;
 
   @override
   void initState() {
     super.initState();
     _provider = widget.provider ?? KosProvider();
+    _authProvider = widget.authProvider ?? AuthProvider();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _provider.fetchKosList();
     });
@@ -57,6 +64,42 @@ class _KosListScreenState extends State<KosListScreen> {
     );
   }
 
+  void _navigateToOwnerArea() {
+    if (_authProvider.isAuthenticated) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => OwnerDashboardScreen(
+            authProvider: _authProvider,
+            onDataChanged: () => _provider.fetchKosList(),
+          ),
+        ),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => OwnerAuthScreen(
+          authProvider: _authProvider,
+          onAuthSuccess: () {
+            if (!mounted) return;
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (_) => OwnerDashboardScreen(
+                  authProvider: _authProvider,
+                  onDataChanged: () => _provider.fetchKosList(),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -67,6 +110,22 @@ class _KosListScreenState extends State<KosListScreen> {
         centerTitle: false,
         backgroundColor: theme.colorScheme.inversePrimary,
         actions: [
+          ListenableBuilder(
+            listenable: _authProvider,
+            builder: (context, _) {
+              return IconButton(
+                icon: Icon(
+                  _authProvider.isAuthenticated
+                      ? Icons.dashboard_customize_outlined
+                      : Icons.manage_accounts_outlined,
+                ),
+                tooltip: _authProvider.isAuthenticated
+                    ? 'Dashboard Pemilik'
+                    : 'Masuk Pemilik Kos',
+                onPressed: _navigateToOwnerArea,
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.info_outline),
             tooltip: 'Tentang Aplikasi',

@@ -5,10 +5,12 @@ import '../models/kos_model.dart';
 class KosRepository {
   final SupabaseClient? customClient;
   final Future<List<dynamic>> Function()? customFetcher;
+  final Future<void> Function(String id)? customDeleter;
 
   KosRepository({
     this.customClient,
     this.customFetcher,
+    this.customDeleter,
   });
 
   SupabaseClient get client => customClient ?? SupabaseConfig.client;
@@ -34,6 +36,48 @@ class KosRepository {
           .toList();
     } catch (e) {
       throw Exception('Gagal memuat data kos. Periksa koneksi internet Anda.');
+    }
+  }
+
+  /// Mengambil daftar kos milik pemilik tertentu berdasarkan [ownerId] (Task T11).
+  Future<List<Kos>> getKosByOwner(String ownerId) async {
+    try {
+      final fetcher = customFetcher;
+      if (fetcher != null) {
+        final data = await fetcher();
+        final allKos = data
+            .map((json) => Kos.fromJson(json as Map<String, dynamic>))
+            .toList();
+        return allKos.where((kos) => kos.ownerId == ownerId).toList();
+      }
+
+      final response = await client
+          .from(SupabaseConfig.kosTable)
+          .select()
+          .eq('owner_id', ownerId)
+          .order('created_at', ascending: false);
+
+      final List<dynamic> data = response as List<dynamic>;
+      return data
+          .map((item) => Kos.fromJson(item as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      throw Exception('Gagal memuat daftar kos milik Anda.');
+    }
+  }
+
+  /// Menghapus data kos berdasarkan [kosId] (Task T11).
+  Future<void> deleteKos(String kosId) async {
+    try {
+      final deleter = customDeleter;
+      if (deleter != null) {
+        await deleter(kosId);
+        return;
+      }
+
+      await client.from(SupabaseConfig.kosTable).delete().eq('id', kosId);
+    } catch (e) {
+      throw Exception('Gagal menghapus data kos. Silakan coba lagi.');
     }
   }
 
