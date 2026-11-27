@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import '../../models/kos_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/owner_kos_provider.dart';
+import 'kos_form_screen.dart';
 
-/// Halaman Dashboard Pemilik Kos untuk mengelola daftar kos milik sendiri (Task T11).
+/// Halaman Dashboard Pemilik Kos untuk mengelola daftar kos milik sendiri (Task T11 & T12).
 class OwnerDashboardScreen extends StatefulWidget {
   final AuthProvider authProvider;
   final OwnerKosProvider? ownerKosProvider;
@@ -106,12 +107,23 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
       return;
     }
 
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Formulir Tambah/Edit Kos akan aktif pada tahap T12.'),
+    final ownerId = widget.authProvider.currentUser?.id;
+    if (ownerId == null || ownerId.isEmpty) return;
+
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => KosFormScreen(
+          ownerId: ownerId,
+          ownerKosProvider: _ownerKosProvider,
+          existingKos: kos,
+        ),
       ),
     );
+
+    if (saved == true && mounted) {
+      widget.onDataChanged?.call();
+    }
   }
 
   Future<void> _handleLogout() async {

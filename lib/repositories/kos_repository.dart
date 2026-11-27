@@ -5,11 +5,15 @@ import '../models/kos_model.dart';
 class KosRepository {
   final SupabaseClient? customClient;
   final Future<List<dynamic>> Function()? customFetcher;
+  final Future<Kos> Function(Kos kos)? customCreator;
+  final Future<Kos> Function(Kos kos)? customUpdater;
   final Future<void> Function(String id)? customDeleter;
 
   KosRepository({
     this.customClient,
     this.customFetcher,
+    this.customCreator,
+    this.customUpdater,
     this.customDeleter,
   });
 
@@ -63,6 +67,53 @@ class KosRepository {
           .toList();
     } catch (e) {
       throw Exception('Gagal memuat daftar kos milik Anda.');
+    }
+  }
+
+  /// Menambahkan data properti kos baru ke Supabase (Task T12).
+  Future<Kos> createKos(Kos kos) async {
+    try {
+      final creator = customCreator;
+      if (creator != null) {
+        return await creator(kos);
+      }
+
+      final payload = kos.toJson()..remove('id');
+      final response = await client
+          .from(SupabaseConfig.kosTable)
+          .insert(payload)
+          .select()
+          .single();
+
+      return Kos.fromJson(response);
+    } catch (e) {
+      throw Exception('Gagal menambahkan data kos. Silakan coba lagi.');
+    }
+  }
+
+  /// Memperbarui data properti kos yang sudah ada (Task T12).
+  Future<Kos> updateKos(Kos kos) async {
+    try {
+      final updater = customUpdater;
+      if (updater != null) {
+        return await updater(kos);
+      }
+
+      final payload = kos.toJson()
+        ..remove('id')
+        ..remove('owner_id')
+        ..remove('created_at');
+
+      final response = await client
+          .from(SupabaseConfig.kosTable)
+          .update(payload)
+          .eq('id', kos.id)
+          .select()
+          .single();
+
+      return Kos.fromJson(response);
+    } catch (e) {
+      throw Exception('Gagal memperbarui data kos. Silakan coba lagi.');
     }
   }
 
