@@ -2,6 +2,43 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kosfinder/providers/kos_provider.dart';
 import 'package:kosfinder/repositories/kos_repository.dart';
 
+/// Data mock bersama untuk pengujian pencarian lokasi (US02-AC1, US02-AC2).
+final _searchMockData = [
+  {
+    'id': 'kos-1',
+    'owner_id': 'owner-1',
+    'name': 'Kos Anggrek',
+    'location': 'Banyuning',
+    'price': 500000,
+    'total_rooms': 10,
+    'available_rooms': 4,
+    'facilities': ['Wi-Fi'],
+    'contact_phone': '081234567890',
+  },
+  {
+    'id': 'kos-2',
+    'owner_id': 'owner-2',
+    'name': 'Kos Melati',
+    'location': 'Singaraja Barat',
+    'price': 700000,
+    'total_rooms': 6,
+    'available_rooms': 2,
+    'facilities': ['Wi-Fi', 'AC'],
+    'contact_phone': '089876543210',
+  },
+  {
+    'id': 'kos-3',
+    'owner_id': 'owner-3',
+    'name': 'Kos Mawar',
+    'location': 'Banyuning Utara',
+    'price': 600000,
+    'total_rooms': 8,
+    'available_rooms': 0,
+    'facilities': ['Kasur', 'Lemari'],
+    'contact_phone': '085555555555',
+  },
+];
+
 void main() {
   group('KosProvider Unit Tests (Task T02)', () {
     test('Initial state of provider is correct', () {
@@ -104,6 +141,140 @@ void main() {
       expect(provider.hasError, isFalse);
       expect(provider.errorMessage, isNull);
       expect(provider.kosList.length, 1);
+    });
+  });
+
+  group('KosProvider Search Tests (Task T06)', () {
+    KosProvider buildSearchProvider() {
+      return KosProvider(
+        repository: KosRepository(customFetcher: () async => _searchMockData),
+      );
+    }
+
+    test('searchQuery default adalah string kosong', () {
+      final provider = buildSearchProvider();
+      expect(provider.searchQuery, '');
+    });
+
+    test(
+        'searchKosByLokasi dengan huruf kecil menemukan kos di lokasi tersebut '
+        '(US02-AC1)', () async {
+      final provider = buildSearchProvider();
+
+      await provider.searchKosByLokasi('banyuning');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isFalse);
+      expect(provider.searchQuery, 'banyuning');
+      // Harus menemukan 'Banyuning' dan 'Banyuning Utara'
+      expect(provider.kosList.length, 2);
+      expect(
+        provider.kosList.every(
+          (kos) => kos.lokasi.toLowerCase().contains('banyuning'),
+        ),
+        isTrue,
+      );
+    });
+
+    test(
+        'searchKosByLokasi dengan huruf besar menemukan kos yang sama '
+        '(US02-AC1 case-insensitive)', () async {
+      final provider = buildSearchProvider();
+
+      await provider.searchKosByLokasi('BANYUNING');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isFalse);
+      expect(provider.kosList.length, 2);
+      expect(
+        provider.kosList.every(
+          (kos) => kos.lokasi.toLowerCase().contains('banyuning'),
+        ),
+        isTrue,
+      );
+    });
+
+    test(
+        'searchKosByLokasi dengan lokasi tidak cocok mengembalikan list kosong '
+        '(US02-AC2)', () async {
+      final provider = buildSearchProvider();
+
+      await provider.searchKosByLokasi('Kuta');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isFalse);
+      expect(provider.kosList, isEmpty);
+      expect(provider.isEmpty, isTrue);
+      expect(provider.searchQuery, 'Kuta');
+    });
+
+    test(
+        'searchKosByLokasi dengan query kosong mengembalikan seluruh daftar kos',
+        () async {
+      final provider = buildSearchProvider();
+
+      await provider.searchKosByLokasi('');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isFalse);
+      expect(provider.kosList.length, _searchMockData.length);
+      expect(provider.searchQuery, '');
+    });
+
+    test(
+        'searchKosByLokasi dengan query spasi saja dianggap kosong dan '
+        'mengembalikan seluruh daftar kos', () async {
+      final provider = buildSearchProvider();
+
+      await provider.searchKosByLokasi('   ');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isFalse);
+      expect(provider.kosList.length, _searchMockData.length);
+      expect(provider.searchQuery, '');
+    });
+
+    test('searchKosByLokasi mengatur isLoading true saat proses berlangsung',
+        () async {
+      final provider = buildSearchProvider();
+
+      final future = provider.searchKosByLokasi('banyuning');
+      expect(provider.isLoading, isTrue);
+      await future;
+      expect(provider.isLoading, isFalse);
+    });
+
+    test(
+        'searchKosByLokasi menangani kegagalan jaringan dengan pesan error '
+        'yang ramah pengguna', () async {
+      final provider = KosProvider(
+        repository: KosRepository(
+          customFetcher: () async => throw Exception('Network error'),
+        ),
+      );
+
+      await provider.searchKosByLokasi('banyuning');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isTrue);
+      expect(
+        provider.errorMessage,
+        'Gagal memuat data kos. Periksa koneksi internet Anda.',
+      );
+      expect(provider.kosList, isEmpty);
+    });
+
+    test(
+        'searchKosByLokasi dengan huruf campuran (mixed case) menemukan kos '
+        'yang tepat (US02-AC1)', () async {
+      final provider = buildSearchProvider();
+
+      await provider.searchKosByLokasi('SiNgArAjA');
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.hasError, isFalse);
+      expect(provider.kosList.length, 1);
+      expect(provider.kosList.first.name, 'Kos Melati');
     });
   });
 }
