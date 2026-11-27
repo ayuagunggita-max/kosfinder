@@ -18,7 +18,7 @@ Dokumen ini memuat daftar rincian task pengerjaan proyek **KosFinder** berdasark
 
 | ID | Tujuan | Story & AC Terkait | File yang Boleh Diubah | Cara Menguji | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T01 | Membuat model Kos dan parser JSON dari Supabase | US01-AC1, US04-AC1 | `lib/models/kos_model.dart`, `lib/core/supabase_client.dart` | Jalankan unit test `flutter test test/models/kos_model_test.dart` untuk validasi parsing JSON | Pending |
+| T01 | Membuat model Kos dan parser JSON dari Supabase | US01-AC1, US04-AC1 | `lib/models/kos_model.dart`, `lib/core/supabase_client.dart` | Jalankan unit test `flutter test test/models/kos_model_test.dart` untuk validasi parsing JSON | Done |
 | T02 | Mengimplementasikan repository dan provider untuk mengambil daftar kos dari Supabase | US01-AC1, US01-AC2, US01-AC3 | `lib/repositories/kos_repository.dart`, `lib/providers/kos_provider.dart` | Jalankan unit test `flutter test test/repositories/kos_repository_test.dart` untuk mock fetch data | Pending |
 | T03 | Membangun UI katalog kos publik dengan kartu kos, badge ketersediaan/Penuh, empty state, dan retry error | US01-AC1, US01-AC2, US01-AC3 | `lib/views/home/kos_list_screen.dart`, `lib/views/widgets/kos_card.dart`, `lib/main.dart` | Jalankan widget test `flutter test test/views/kos_list_screen_test.dart` dan `flutter run` untuk cek list | Pending |
 | T04 | Membangun UI halaman detail kos lengkap (fasilitas, alamat, kontak teks, deskripsi) dan penanganan error | US04-AC1, US04-AC2 | `lib/views/detail/kos_detail_screen.dart`, `lib/views/home/kos_list_screen.dart` | Jalankan widget test `flutter test test/views/kos_detail_screen_test.dart` dan klik kartu di UI | Pending |
