@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../providers/kos_provider.dart';
+import '../detail/kos_detail_screen.dart';
 import '../widgets/kos_card.dart';
 
 /// Halaman utama katalog kos publik.
@@ -135,7 +136,12 @@ class _KosListScreenState extends State<KosListScreen> {
                 return KosCard(
                   kos: kos,
                   onTap: () {
-                    // Navigasi ke detail kos (T04)
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => KosDetailScreen(kos: kos),
+                      ),
+                    );
                   },
                 );
               },
