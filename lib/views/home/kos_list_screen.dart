@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../providers/kos_provider.dart';
+import '../about/about_screen.dart';
 import '../detail/kos_detail_screen.dart';
 import '../widgets/kos_card.dart';
 
@@ -41,6 +42,20 @@ class _KosListScreenState extends State<KosListScreen> {
         title: const Text('KosFinder'),
         centerTitle: false,
         backgroundColor: theme.colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'Tentang Aplikasi',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AboutScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListenableBuilder(
         listenable: _provider,

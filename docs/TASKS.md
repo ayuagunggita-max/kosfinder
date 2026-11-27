@@ -22,7 +22,7 @@ Dokumen ini memuat daftar rincian task pengerjaan proyek **KosFinder** berdasark
 | T02 | Mengimplementasikan repository dan provider untuk mengambil daftar kos dari Supabase | US01-AC1, US01-AC2, US01-AC3 | `lib/repositories/kos_repository.dart`, `lib/providers/kos_provider.dart` | Jalankan unit test `flutter test test/repositories/kos_repository_test.dart` untuk mock fetch data | Done |
 | T03 | Membangun UI katalog kos publik dengan kartu kos, badge ketersediaan/Penuh, empty state, dan retry error | US01-AC1, US01-AC2, US01-AC3 | `lib/views/home/kos_list_screen.dart`, `lib/views/widgets/kos_card.dart`, `lib/main.dart` | Jalankan widget test `flutter test test/views/kos_list_screen_test.dart` dan `flutter run` untuk cek list | Done |
 | T04 | Membangun UI halaman detail kos lengkap (fasilitas, alamat, kontak teks, deskripsi) dan penanganan error | US04-AC1, US04-AC2 | `lib/views/detail/kos_detail_screen.dart`, `lib/views/home/kos_list_screen.dart` | Jalankan widget test `flutter test test/views/kos_detail_screen_test.dart` dan klik kartu di UI | Done |
-| T05 | Membangun halaman About yang menampilkan identitas pengembang (NIM: 2415051010, Nama: I Gusti Ayu Agung Gita Udiani) | Dokumen AGENTS.md Bagian 7 | `lib/views/about/about_screen.dart`, `lib/views/home/kos_list_screen.dart` | Buka menu navigasi About pada aplikasi dan verifikasi teks NIM dan Nama pengembang | Pending |
+| T05 | Membangun halaman About yang menampilkan identitas pengembang (NIM: 2415051010, Nama: I Gusti Ayu Agung Gita Udiani) | Dokumen AGENTS.md Bagian 7 | `lib/views/about/about_screen.dart`, `lib/views/home/kos_list_screen.dart` | Buka menu navigasi About pada aplikasi dan verifikasi teks NIM dan Nama pengembang | Done |
 
 ---
 
