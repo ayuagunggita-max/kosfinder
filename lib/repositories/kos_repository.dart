@@ -86,8 +86,10 @@ class KosRepository {
           .single();
 
       return Kos.fromJson(response);
+    } on PostgrestException catch (e) {
+      throw Exception('Gagal simpan (${e.code}): ${e.message}');
     } catch (e) {
-      throw Exception('Gagal menambahkan data kos. Silakan coba lagi.');
+      throw Exception('Gagal menambahkan data kos: $e');
     }
   }
 
@@ -112,8 +114,10 @@ class KosRepository {
           .single();
 
       return Kos.fromJson(response);
+    } on PostgrestException catch (e) {
+      throw Exception('Gagal ubah (${e.code}): ${e.message}');
     } catch (e) {
-      throw Exception('Gagal memperbarui data kos. Silakan coba lagi.');
+      throw Exception('Gagal memperbarui data kos: $e');
     }
   }
 
@@ -127,8 +131,10 @@ class KosRepository {
       }
 
       await client.from(SupabaseConfig.kosTable).delete().eq('id', kosId);
+    } on PostgrestException catch (e) {
+      throw Exception('Gagal hapus (${e.code}): ${e.message}');
     } catch (e) {
-      throw Exception('Gagal menghapus data kos. Silakan coba lagi.');
+      throw Exception('Gagal menghapus data kos: $e');
     }
   }
 

@@ -28,12 +28,12 @@ Dokumen ini memuat daftar rincian task pengerjaan proyek **KosFinder** berdasark
 
 ## Slice 2: Pencarian dan Filter
 
-| ID | Tujuan | Story & AC Terkait | File yang Boleh Diubah | Cara Menguji | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| T06 | Menambahkan logika pencarian teks lokasi case-insensitive pada repository dan provider | US02-AC1, US02-AC2 | `lib/repositories/kos_repository.dart`, `lib/providers/kos_provider.dart` | Jalankan unit test query pencarian lokasi pada `flutter test test/providers/kos_provider_test.dart` | Pending |
-| T07 | Menambahkan widget kolom pencarian di katalog kos beserta penanganan pesan "Tidak ditemukan kos di area tersebut" | US02-AC1, US02-AC2 | `lib/views/home/kos_list_screen.dart`, `lib/views/widgets/search_bar_widget.dart` | Ketik nama lokasi cocok dan tidak cocok di search bar lalu periksa hasil tampilan katalog | Pending |
-| T08 | Mengimplementasikan logika penyaringan berdasarkan batas harga sewa maksimal dan checklist 5 fasilitas | US03-AC1, US03-AC2 | `lib/providers/kos_provider.dart` | Jalankan unit test filter harga dan fasilitas pada `flutter test test/providers/kos_provider_test.dart` | Pending |
-| T09 | Membangun modal bottom sheet filter harga dan fasilitas beserta tombol reset dan pesan filter kosong | US03-AC1, US03-AC2 | `lib/views/widgets/filter_bottom_sheet.dart`, `lib/views/home/kos_list_screen.dart` | Buka modal filter, atur slider harga dan centang fasilitas, terapkan, lalu uji tombol reset filter | Pending |
+| ID | Tujuan | Story & AC Terkait | File yang Boleh Diubah | Cara Menguji | Status  |
+| :--- | :--- | :--- | :--- | :--- |:--------|
+| T06 | Menambahkan logika pencarian teks lokasi case-insensitive pada repository dan provider | US02-AC1, US02-AC2 | `lib/repositories/kos_repository.dart`, `lib/providers/kos_provider.dart` | Jalankan unit test query pencarian lokasi pada `flutter test test/providers/kos_provider_test.dart` | Done    |
+| T07 | Menambahkan widget kolom pencarian di katalog kos beserta penanganan pesan "Tidak ditemukan kos di area tersebut" | US02-AC1, US02-AC2 | `lib/views/home/kos_list_screen.dart`, `lib/views/widgets/search_bar_widget.dart` | Ketik nama lokasi cocok dan tidak cocok di search bar lalu periksa hasil tampilan katalog | Done |
+| T08 | Mengimplementasikan logika penyaringan berdasarkan batas harga sewa maksimal dan checklist 5 fasilitas | US03-AC1, US03-AC2 | `lib/providers/kos_provider.dart` | Jalankan unit test filter harga dan fasilitas pada `flutter test test/providers/kos_provider_test.dart` | Done |
+| T09 | Membangun modal bottom sheet filter harga dan fasilitas beserta tombol reset dan pesan filter kosong | US03-AC1, US03-AC2 | `lib/views/widgets/filter_bottom_sheet.dart`, `lib/views/home/kos_list_screen.dart` | Buka modal filter, atur slider harga dan centang fasilitas, terapkan, lalu uji tombol reset filter | Done |
 
 ---
 
@@ -41,9 +41,9 @@ Dokumen ini memuat daftar rincian task pengerjaan proyek **KosFinder** berdasark
 
 | ID | Tujuan | Story & AC Terkait | File yang Boleh Diubah | Cara Menguji | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T10 | Mengimplementasikan AuthRepository dan AuthProvider untuk autentikasi Supabase (daftar, masuk, keluar, sesi aktif) | US05-AC1, US05-AC2, US05-AC3, US05-AC4 | `lib/repositories/auth_repository.dart`, `lib/providers/auth_provider.dart` | Jalankan unit test `flutter test test/repositories/auth_repository_test.dart` untuk alur auth | Pending |
-| T11 | Membangun UI halaman login dan registrasi pemilik kos dengan validasi formulir dan penanganan pesan kesalahan | US05-AC1, US05-AC2, US05-AC3 | `lib/views/auth/login_screen.dart`, `lib/views/auth/register_screen.dart`, `lib/views/home/kos_list_screen.dart` | Coba login kredensial salah (pesan error muncul) dan coba daftar/login valid (berhasil masuk) | Pending |
-| T12 | Membangun UI dashboard pemilik kos dan tombol aksi logout yang mengembalikan pengguna ke katalog publik | US05-AC1, US05-AC4 | `lib/views/owner/owner_dashboard_screen.dart`, `lib/main.dart` | Tekan tombol logout di dashboard dan verifikasi bahwa sesi berakhir lalu dialihkan ke katalog tamu | Pending |
+| T10 | Mengimplementasikan AuthRepository dan AuthProvider untuk autentikasi Supabase (daftar, masuk, keluar, sesi aktif) | US05-AC1, US05-AC2, US05-AC3, US05-AC4 | `lib/repositories/auth_repository.dart`, `lib/providers/auth_provider.dart` | Jalankan unit test `flutter test test/repositories/auth_repository_test.dart` untuk alur auth | Done |
+| T11 | Membangun UI halaman login dan registrasi pemilik kos dengan validasi formulir dan penanganan pesan kesalahan | US05-AC1, US05-AC2, US05-AC3 | `lib/views/auth/login_screen.dart`, `lib/views/auth/register_screen.dart`, `lib/views/home/kos_list_screen.dart` | Coba login kredensial salah (pesan error muncul) dan coba daftar/login valid (berhasil masuk) | Done |
+| T12 | Membangun UI dashboard pemilik kos dan tombol aksi logout yang mengembalikan pengguna ke katalog publik | US05-AC1, US05-AC4 | `lib/views/owner/owner_dashboard_screen.dart`, `lib/main.dart` | Tekan tombol logout di dashboard dan verifikasi bahwa sesi berakhir lalu dialihkan ke katalog tamu | Done |
 
 ---
 
@@ -51,10 +51,10 @@ Dokumen ini memuat daftar rincian task pengerjaan proyek **KosFinder** berdasark
 
 | ID | Tujuan | Story & AC Terkait | File yang Boleh Diubah | Cara Menguji | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T13 | Mengimplementasikan fungsi query kos milik pemilik yang login dan menampilkannya pada dashboard pemilik | US06-AC1, US07-AC1, US08-AC1 | `lib/repositories/kos_repository.dart`, `lib/providers/owner_kos_provider.dart`, `lib/views/owner/owner_dashboard_screen.dart` | Login sebagai pemilik dan pastikan hanya kos dengan owner_id sesuai auth.uid() yang tampil | Pending |
-| T14 | Membangun UI dan logika formulir tambah kos baru dengan validasi form (nama, harga > 0, kamar, HP valid) | US06-AC1, US06-AC2 | `lib/views/owner/add_edit_kos_screen.dart`, `lib/providers/owner_kos_provider.dart` | Submit form kosong/tidak valid (muncul peringatan) dan submit data lengkap (kos tersimpan) | Pending |
-| T15 | Membangun fitur ubah data kos milik sendiri beserta validasi perubahan dan sinkronisasi data ke Supabase | US07-AC1, US07-AC2 | `lib/views/owner/add_edit_kos_screen.dart`, `lib/providers/owner_kos_provider.dart` | Buka menu edit pada salah satu kos pemilik, ubah informasi kos, simpan, dan verifikasi perubahannya | Pending |
-| T16 | Mengimplementasikan fitur hapus kos permanen (hard delete) disertai dialog konfirmasi pembatalan dan persetujuan | US08-AC1, US08-AC2 | `lib/views/owner/owner_dashboard_screen.dart`, `lib/providers/owner_kos_provider.dart` | Klik hapus lalu pilih Batal (kos tetap ada); klik hapus lalu pilih Hapus (kos terhapus permanen) | Pending |
+| T13 | Mengimplementasikan fungsi query kos milik pemilik yang login dan menampilkannya pada dashboard pemilik | US06-AC1, US07-AC1, US08-AC1 | `lib/repositories/kos_repository.dart`, `lib/providers/owner_kos_provider.dart`, `lib/views/owner/owner_dashboard_screen.dart` | Login sebagai pemilik dan pastikan hanya kos dengan owner_id sesuai auth.uid() yang tampil | Done |
+| T14 | Membangun UI dan logika formulir tambah kos baru dengan validasi form (nama, harga > 0, kamar, HP valid) | US06-AC1, US06-AC2 | `lib/views/owner/add_edit_kos_screen.dart`, `lib/providers/owner_kos_provider.dart` | Submit form kosong/tidak valid (muncul peringatan) dan submit data lengkap (kos tersimpan) | Done |
+| T15 | Membangun fitur ubah data kos milik sendiri beserta validasi perubahan dan sinkronisasi data ke Supabase | US07-AC1, US07-AC2 | `lib/views/owner/add_edit_kos_screen.dart`, `lib/providers/owner_kos_provider.dart` | Buka menu edit pada salah satu kos pemilik, ubah informasi kos, simpan, dan verifikasi perubahannya | Done |
+| T16 | Mengimplementasikan fitur hapus kos permanen (hard delete) disertai dialog konfirmasi pembatalan dan persetujuan | US08-AC1, US08-AC2 | `lib/views/owner/owner_dashboard_screen.dart`, `lib/providers/owner_kos_provider.dart` | Klik hapus lalu pilih Batal (kos tetap ada); klik hapus lalu pilih Hapus (kos terhapus permanen) | Done |
 
 ---
 
@@ -62,5 +62,5 @@ Dokumen ini memuat daftar rincian task pengerjaan proyek **KosFinder** berdasark
 
 | ID | Tujuan | Story & AC Terkait | File yang Boleh Diubah | Cara Menguji | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T17 | Membangun dialog aksi cepat pengubah jumlah kamar tersedia (stepper/counter) langsung dari kartu kos pemilik | US07-AC1, NFR-USE-02 | `lib/views/owner/widgets/quick_availability_dialog.dart`, `lib/views/owner/owner_dashboard_screen.dart` | Buka aksi cepat ketersediaan kamar pada dashboard pemilik, sesuaikan jumlah kamar, dan simpan | Pending |
-| T18 | Mengimplementasikan tombol cepat satu-klik "Tandai Penuh" (set kamar tersedia = 0) dan sinkronisasi badge katalog | US07-AC1, US01-AC1 | `lib/providers/owner_kos_provider.dart`, `lib/views/owner/owner_dashboard_screen.dart`, `lib/views/widgets/kos_card.dart` | Klik tombol "Tandai Penuh" pada kos pemilik dan pastikan status kos langsung menampilkan badge "Penuh" | Pending |
+| T17 | Membangun dialog aksi cepat pengubah jumlah kamar tersedia (stepper/counter) langsung dari kartu kos pemilik | US07-AC1, NFR-USE-02 | `lib/views/owner/widgets/quick_availability_dialog.dart`, `lib/views/owner/owner_dashboard_screen.dart` | Buka aksi cepat ketersediaan kamar pada dashboard pemilik, sesuaikan jumlah kamar, dan simpan | Done |
+| T18 | Mengimplementasikan tombol cepat satu-klik "Tandai Penuh" (set kamar tersedia = 0) dan sinkronisasi badge katalog | US07-AC1, US01-AC1 | `lib/providers/owner_kos_provider.dart`, `lib/views/owner/owner_dashboard_screen.dart`, `lib/views/widgets/kos_card.dart` | Klik tombol "Tandai Penuh" pada kos pemilik dan pastikan status kos langsung menampilkan badge "Penuh" | Done |
